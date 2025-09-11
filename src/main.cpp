@@ -19,7 +19,7 @@ struct RunningOptions {
   bool use_math {false};
   bool use_braces {false};
   bool verbose{false};
-  bool 
+  bool help{false};
 };
 
 /// Show help screen and error message
