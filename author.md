@@ -6,9 +6,11 @@ Breve descrição do projeto.
 
 # Author(s)
 
-<!-- TODO -->
+Nome: Gabriel Santa Rosa
+Email: gabriel.santa.709@ufrn.edu.br
 
-Indique o nome do autor e email.
+Nome: Lucas Matheus Ferreita da Rocha
+Email: lucas.mat.ferr.roch@gmail.com
 
 # Problems found or limitations
 
