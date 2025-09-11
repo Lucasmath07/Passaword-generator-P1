@@ -2,12 +2,15 @@
 #include <iostream>
 #include <string>
 #include <string_view>
+#include <array>
 
 //== Some default values.
 constexpr size_t default_pass_length{ 7 };
 
 /// This struct stores the options passed in via CLI.
 struct RunningOptions {
+  std::array<bool, 8> arr{1,0,0,0,0,0,0,0};
+  
   size_t pass_length{ default_pass_length };  //!< Password length.
   bool show_password_strength{ false };
   bool use_lower {true};
@@ -28,16 +31,20 @@ void usage(std::string_view msg = "") {}
 /// Validates and parses the command line arguments
 void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
   std::cout << argv[0] << "\n";
+  //
 }
 
 std::string generate_password(const RunningOptions& run_options) {
-  // TODO Add your code here.
+  int i = 0;
+  while(i != run_options.pass_length)
+    for(const char &p : run_options.arr){
+      
+      if(p){
+      }
+    }
   std::string password;
 
-  if(run_options.use_math)
-  {
-
-  }
+  
 
   return password;
 }
