@@ -10,7 +10,16 @@ constexpr size_t default_pass_length{ 7 };
 struct RunningOptions {
   size_t pass_length{ default_pass_length };  //!< Password length.
   bool show_password_strength{ false };
-  // TODO: Add the groups selected here!
+  bool use_lower {true};
+  bool use_upper {false};
+  bool use_digits {false};
+  bool use_logograms {false};
+  bool use_quotes {false};
+  bool use_slashes {false};
+  bool use_math {false};
+  bool use_braces {false};
+  bool verbose{false};
+  bool 
 };
 
 /// Show help screen and error message
@@ -18,12 +27,17 @@ void usage(std::string_view msg = "") {}
 
 /// Validates and parses the command line arguments
 void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
-  // TODO Add your code here.
+  std::cout << argv[0] << "\n";
 }
 
 std::string generate_password(const RunningOptions& run_options) {
   // TODO Add your code here.
   std::string password;
+
+  if(run_options.use_math)
+  {
+
+  }
 
   return password;
 }
