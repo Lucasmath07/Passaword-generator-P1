@@ -42,7 +42,7 @@ std::string generate_password(const RunningOptions& run_options) {
     }
   }
 
-  permutar(password); /*trocas os caracteres*/
+  permutar(password); 
 
 
   return password;

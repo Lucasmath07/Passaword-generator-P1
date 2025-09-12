@@ -1,5 +1,7 @@
 #include <iostream>
 #include <string>
+#include <random>
+#include <algorithm>
 #include "funcoes.hpp"
 
 void validagrupoativos(const RunningOptions& run_options, std::vector<int>& grupovalidos)
@@ -20,9 +22,16 @@ void sortear()
 
 void permutar(std::string &password)
 {
+    std::random_device rd; ///obtém a semente
+
+    std::mt19937 g(rd()); ///gerador de numero aleatorio
+
+    std::shuffle(password.begin(),password.end() , g);
 
 }
-void Classificador_entropia(std::string &classificador, const unsigned short int entropia){
+
+void Classificador_entropia(std::string &classificador, const unsigned short int entropia)
+{
     if(entropia <= 25)
   { 
     classificador = "Very weak";
