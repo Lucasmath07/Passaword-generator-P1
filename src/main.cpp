@@ -5,6 +5,7 @@
 #include <string_view>
 #include <array>
 #include <vector>
+#include <set>
 
 //== Some default values.
 constexpr size_t default_pass_length{ 7 };
@@ -78,32 +79,44 @@ std::string generate_password(const RunningOptions& run_options) {
   return password;
 }
 
-std::string password_quality(std::string_view password) {
-  
-  unsigned short int entropia{};
-  const unsigned short int quantidade = 9; /*Aqui via fica a função que calcula quantos caracteres distinto ha na senha*/
-  entropia = password.size() * (std::log2(quantidade));
-
-  if(entropia <= 25)
-  {
-
+void Classificador_entropia(std::string &classificador, const unsigned short int entropia){
+    if(entropia <= 25)
+  { 
+    classificador = "Very weak";
   }
   else if(entropia <= 45 )
   {
-    
+    classificador = "Weak"; 
   }
   else if(entropia <= 80)
   {
-
+    classificador = "Good";
   }
   else if(entropia <= 100)
   {
-
+    classificador = "Strong";
   }
   else {
-  
+    classificador = "Very strong";
   }
-  return "Weak";
+
+}
+std::string password_quality(std::string_view password) {
+  
+  unsigned short int entropiax{};
+ 
+  double L = password.size();
+
+  std::set<char> caracteres_distintos(password.begin(), password.end());
+
+  double quantidade = caracteres_distintos.size();
+
+  entropiax = password.size() * (std::log2(quantidade));
+  std::string entropia{};
+  
+  Classificador_entropia(entropia, entropiax);
+  //entropia = entropia;
+  return entropia;
 }
 
 int main(int argc, char* argv[]) {
