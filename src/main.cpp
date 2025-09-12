@@ -6,30 +6,8 @@
 #include <array>
 #include <vector>
 #include <set>
+#include "funcoes/funcoes.hpp"
 
-//== Some default values.
-constexpr size_t default_pass_length{ 7 };
-
-/// This struct stores the options passed in via CLI.
-struct RunningOptions {
-
-  size_t pass_length{ default_pass_length };  //!< Password length.
-  bool show_password_strength{ false };
-  std::array<bool, 8> arr{1,0,0,0,0,0,0,0}; /*Tipos de caracteres*/
-  bool verbose{false};
-  bool help{false};
-};
-
-void validagrupoativos(const RunningOptions& run_options, std::vector<int>& grupovalidos)
-{
-  for(unsigned short int i = 0; run_options.arr.size() > i; i++ )
-  {
-    if(run_options.arr[i])
-    {
-      grupovalidos.push_back(i);
-    }
-  }
-}
 
 /// Show help screen and error message
 void usage(std::string_view msg = "") {}
@@ -40,15 +18,6 @@ void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
   //
 }
 
-void sortear()
-{
-
-}
-
-void permutar(std::string &password)
-{
-
-}
 
 std::string generate_password(const RunningOptions& run_options) {
   
@@ -79,28 +48,6 @@ std::string generate_password(const RunningOptions& run_options) {
   return password;
 }
 
-void Classificador_entropia(std::string &classificador, const unsigned short int entropia){
-    if(entropia <= 25)
-  { 
-    classificador = "Very weak";
-  }
-  else if(entropia <= 45 )
-  {
-    classificador = "Weak"; 
-  }
-  else if(entropia <= 80)
-  {
-    classificador = "Good";
-  }
-  else if(entropia <= 100)
-  {
-    classificador = "Strong";
-  }
-  else {
-    classificador = "Very strong";
-  }
-
-}
 std::string password_quality(std::string_view password) {
   
   unsigned short int entropiax{};
