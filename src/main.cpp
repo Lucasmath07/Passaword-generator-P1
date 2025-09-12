@@ -1,29 +1,34 @@
+#include <cmath>
 #include <cstdlib>
 #include <iostream>
 #include <string>
 #include <string_view>
 #include <array>
+#include <vector>
 
 //== Some default values.
 constexpr size_t default_pass_length{ 7 };
 
 /// This struct stores the options passed in via CLI.
 struct RunningOptions {
-  std::array<bool, 8> arr{1,0,0,0,0,0,0,0};
-  
+
   size_t pass_length{ default_pass_length };  //!< Password length.
   bool show_password_strength{ false };
-  bool use_lower {true};
-  bool use_upper {false};
-  bool use_digits {false};
-  bool use_logograms {false};
-  bool use_quotes {false};
-  bool use_slashes {false};
-  bool use_math {false};
-  bool use_braces {false};
+  std::array<bool, 8> arr{1,0,0,0,0,0,0,0}; /*Tipos de caracteres*/
   bool verbose{false};
   bool help{false};
 };
+
+void validagrupoativos(const RunningOptions& run_options, std::vector<int>& grupovalidos)
+{
+  for(unsigned short int i = 0; run_options.arr.size() > i; i++ )
+  {
+    if(run_options.arr[i])
+    {
+      grupovalidos.push_back(i);
+    }
+  }
+}
 
 /// Show help screen and error message
 void usage(std::string_view msg = "") {}
@@ -34,23 +39,70 @@ void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
   //
 }
 
+void sortear()
+{
+
+}
+
+void permutar(std::string &password)
+{
+
+}
+
 std::string generate_password(const RunningOptions& run_options) {
-  int i = 0;
-  while(i != run_options.pass_length)
-    for(const char &p : run_options.arr){
-      
-      if(p){
+  
+  std::string password; /*Palavra que vai compor a minha letra*/
+  
+  std::vector<int> grupovalidos{};
+  validagrupoativos(run_options, grupovalidos); /*Vou ter o indice de todos os grupos que vão compor a minha senha*/
+  
+  unsigned int contadordecaracteres = 0; 
+  while(contadordecaracteres != run_options.pass_length)
+  {
+    for(const unsigned short int indicegrupo : grupovalidos) /*Passa por cada grupo valido*/
+    {
+      unsigned short int indice = indicegrupo;
+
+      ++contadordecaracteres;
+
+      if(contadordecaracteres == run_options.pass_length)
+      {
+        break;  /*Para acaba com a execução quando a senha estive formada*/
       }
     }
-  std::string password;
+  }
 
-  
+  permutar(password); /*trocas os caracteres*/
+
 
   return password;
 }
 
 std::string password_quality(std::string_view password) {
-  // TODO Add your code here
+  
+  unsigned short int entropia{};
+  const unsigned short int quantidade = 9; /*Aqui via fica a função que calcula quantos caracteres distinto ha na senha*/
+  entropia = password.size() * (std::log2(quantidade));
+
+  if(entropia <= 25)
+  {
+
+  }
+  else if(entropia <= 45 )
+  {
+    
+  }
+  else if(entropia <= 80)
+  {
+
+  }
+  else if(entropia <= 100)
+  {
+
+  }
+  else {
+  
+  }
   return "Weak";
 }
 
