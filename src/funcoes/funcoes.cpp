@@ -1,4 +1,4 @@
-#include <iostream>
+#include <cmath>
 #include <string>
 #include <random>
 #include <algorithm>
@@ -32,7 +32,7 @@ void permutar(std::string &password)
 
 void Classificador_entropia(std::string &classificador, const unsigned short int entropia)
 {
-    if(entropia <= 25)
+  if(entropia <= 25)
   { 
     classificador = "Very weak";
   }
@@ -48,8 +48,8 @@ void Classificador_entropia(std::string &classificador, const unsigned short int
   {
     classificador = "Strong";
   }
-  else {
+  else 
+  {
     classificador = "Very strong";
   }
-
 }

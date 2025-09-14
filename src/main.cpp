@@ -1,21 +1,85 @@
+#include <array>
 #include <cmath>
 #include <cstdlib>
 #include <iostream>
 #include <string>
 #include <string_view>
-#include <array>
 #include <vector>
 #include <set>
+#include <algorithm>
 #include "funcoes/funcoes.hpp"
 
 
 /// Show help screen and error message
 void usage(std::string_view msg = "") {}
 
+bool TipoExtenso(const std::string &argumento, std::string padrao)
+{
+  
+  /*Alteração senha validação*/
+  if(padrao == "--len")
+  {
+    const size_t tamanho_argumento{argumento.length()};
+    size_t indice = argumento.find_last_of(padrao);
+
+    if(indice < tamanho_argumento && indice >= 0)
+    {
+      if(std::isdigit(argumento[indice + 1]))
+      {
+        int numero = argumento[indice + 1] % 48; /*resta de divisão por 48, pois o 48 é o zero na tabela ascii*/
+        std::cout << numero << "\n";
+        if(numero != 0)
+        {
+          return true;
+        }
+        else 
+        {
+          usage("Problema no comando de modificar senha");
+        }
+      }
+    }
+  }
+  else 
+  {
+    const size_t tamanho_argumento{argumento.length()};
+    size_t indice = argumento.find_last_of(padrao);
+
+    if(indice < tamanho_argumento && indice >= 0)
+    {
+      return true;
+    }
+  }
+
+  return true;
+}
+
+
+
+bool alterou(const std::string &argumento)
+{
+  std::array<std::string, 11> arra
+  {"--len", "--lower", "--upper", "--digits", "--logogramas","--punctuation", "--quotes", "--slashes", "--math", "--braces", "--all-group"} ;
+  
+  for(const std::string &palavra : arra)
+  {
+    bool a = TipoExtenso(argumento, palavra);
+  }
+
+  return true;
+}
+
 /// Validates and parses the command line arguments
 void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
-  std::cout << argv[0] << "\n";
-  //
+  
+  std::string argumentos{};
+  for(short int i = 1; argc > i; i++)
+  {
+    argumentos+=argv[i];
+  }
+
+  std::transform(argumentos.begin(), argumentos.end(), argumentos.begin(), ::tolower);
+
+  bool teste = redifiniu_tamanho(argumentos);
 }
 
 
@@ -50,21 +114,18 @@ std::string generate_password(const RunningOptions& run_options) {
 
 std::string password_quality(std::string_view password) {
   
-  unsigned short int entropiax{};
- 
-  double L = password.size();
+  std::set<char> caracteres_distintos(password.begin(), password.end()); /*Função que retorna somente os caractes distinto do intervalo*/
 
-  std::set<char> caracteres_distintos(password.begin(), password.end());
+  double quantidade = caracteres_distintos.size(); 
 
-  double quantidade = caracteres_distintos.size();
+  unsigned short int valor_entropia = password.size() * (std::log2(quantidade));
 
-  entropiax = password.size() * (std::log2(quantidade));
-  std::string entropia{};
-  
-  Classificador_entropia(entropia, entropiax);
-  //entropia = entropia;
-  return entropia;
+  std::string classificacao{};
+  Classificador_entropia(classificacao, valor_entropia);
+  return classificacao;
 }
+
+/*Para executar main.cpp funcoes/funcoes.cpp*/
 
 int main(int argc, char* argv[]) {
   RunningOptions run_options;  // Stores incoming arguments.
