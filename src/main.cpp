@@ -1,5 +1,7 @@
 #include <array>
+#include <cctype>
 #include <cmath>
+#include <cstddef>
 #include <cstdlib>
 #include <iostream>
 #include <string>
@@ -13,56 +15,75 @@
 /// Show help screen and error message
 void usage(std::string_view msg = "") {}
 
-bool TipoExtenso(const std::string &argumento, std::string padrao)
+size_t Valida_alterou_senha(const std::string &argumento)
+{
+  const std::string grupo{"--len"};
+
+  size_t Indice = argumento.find(grupo);
+
+  if(Indice != std::string::npos)
+  {
+    size_t Indice_Fim = argumento.find_first_of(grupo);
+    std::string String_Numeros{};
+    for(size_t i = Indice_Fim + 1; argumento[i] != '-' ; i++)
+    {
+      if(isdigit(argumento[i]))
+      {
+        String_Numeros+=argumento[i];
+      }
+      else 
+      {
+        usage("Caractere indefido para definir tamanho da senha");
+      }
+    }
+
+    /*Depois virar isso em função no outro arquivo, pois ficou exterso o codigo*/
+    size_t Tamanho_Senha{0};
+    size_t String_Numero_tamanho = String_Numeros.length();
+    size_t indicebase10 = String_Numero_tamanho - 1; /*Esse indice vai ser usando para fazer a potenciação da base 10 para compor o numero da caracteres da senha*/
+    for(size_t i = 0; String_Numero_tamanho > i; i++)
+    {
+      size_t numero = String_Numeros[i] % 48; /*Para tranformar em numero, o 48 é o 0 na tabela ascii*/
+      if(indicebase10 == 0)
+      {
+        Tamanho_Senha+=numero;
+        break;
+      }
+      size_t potencia = pow(10, indicebase10);
+      if(numero == 0)
+      {
+        Tamanho_Senha+=potencia;
+      }
+      else 
+      {
+        Tamanho_Senha+= (potencia * numero);
+      }
+      --indicebase10;
+    }
+  }
+  else {
+    usage("Mensagem de tamanho digitada errada");
+    return EXIT_SUCCESS;
+  }
+
+  return EXIT_SUCCESS;
+}
+
+bool TipoExtenso(std::string &argumento, std::string grupo)
 {
   
   /*Alteração senha validação*/
-  if(padrao == "--len")
+  if(argumento.find("--len") != std::string::npos)
   {
-    const size_t tamanho_argumento{argumento.length()};
-    size_t indice = argumento.find_last_of(padrao);
-
-    if(indice < tamanho_argumento && indice >= 0)
-    {
-      if(std::isdigit(argumento[indice + 1]))
-      {
-        int numero = argumento[indice + 1] % 48; /*resta de divisão por 48, pois o 48 é o zero na tabela ascii*/
-        std::cout << numero << "\n";
-        if(numero != 0)
-        {
-          return true;
-        }
-        else 
-        {
-          usage("Problema no comando de modificar senha");
-        }
-      }
-    }
+    Valida_alterou_senha(argumento);
   }
   else 
   {
-    const size_t tamanho_argumento{argumento.length()};
-    size_t indice = argumento.find_last_of(padrao);
-
-    if(indice < tamanho_argumento && indice >= 0)
+    if(argumento.find(grupo) != std::string::npos)
     {
-      return true;
+      argumento.erase(argumento.find(grupo), argumento.find_last_of(grupo));
+      
     }
-  }
-
-  return true;
-}
-
-
-
-bool alterou(const std::string &argumento)
-{
-  std::array<std::string, 11> arra
-  {"--len", "--lower", "--upper", "--digits", "--logogramas","--punctuation", "--quotes", "--slashes", "--math", "--braces", "--all-group"} ;
-  
-  for(const std::string &palavra : arra)
-  {
-    bool a = TipoExtenso(argumento, palavra);
   }
 
   return true;
@@ -79,7 +100,15 @@ void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
 
   std::transform(argumentos.begin(), argumentos.end(), argumentos.begin(), ::tolower);
 
-  bool teste = redifiniu_tamanho(argumentos);
+  const std::array<std::string, 11> GRUPOS_EXTERSO
+  {"--len", "--lower", "--upper", "--digits", "--logogramas",
+  "--punctuation", "--quotes", "--slashes", "--math", "--braces", "--all-group"} ;
+
+  for(const std::string &grupos : GRUPOS_EXTERSO)
+  {
+    bool a = TipoExtenso( argumentos, grupos );
+  }
+
 }
 
 
