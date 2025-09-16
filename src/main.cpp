@@ -12,70 +12,15 @@
 #include "funcoes/funcoes.hpp"
 
 /// Show help screen and error message
+
 void usage(std::string_view msg = "") {}
 
-void valida_alterou_senha(const std::string argumento)
-{
-  const std::string grupo = "--len";
-  
-  if(argumento.find(grupo) != std::string::npos)
-  {
-    size_t qtd_indice_pos_len{argumento.length() - grupo.length()};
-    std::string stringnumeros{""};
-    
-    size_t i = 0;
-    size_t pos = argumento.find_last_of(grupo) + 1;
-    while (qtd_indice_pos_len > i && argumento[pos] != '-') {
-      pos+=i; 
-      if(std::isdigit(argumento[pos]))
-      {
-        stringnumeros+=argumento[pos];
-      }
-      else 
-      {
-        std::cout << "Algo de errado dps do --len" << "\n";
-      }
-      ++i;
-    }
-    std::cout << stringnumeros << "\n";
-  }
-  
-}
-
-void valida_grupos_exterso(std::string argumentos, std::string grupo)
-{
-  if(grupo == "--len")
-  {
-    valida_alterou_senha(argumentos);
-  }
-  // else 
-  // {
-  //   std::cout << "demais" << "\n";
-  // }
-}
 
 /// Validates and parses the command line arguments
 void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
   
-  std::string argumentos{};
-  for(short int i = 1; argc > i; i++)
-  {
-    argumentos+=argv[i];
-  }
-
-  std::transform(argumentos.begin(), argumentos.end(), argumentos.begin(), ::tolower);
-
-  const std::array<std::string, 11> GRUPOS
-  {   "--len", "--lower", "--upper", "--digits", "--logogramas",
-  "--punctuation", "--quotes", "--slashes", "--math", "--braces", "--all-group"} ;
-
-  for(const std::string &grupo : GRUPOS)
-  {
-    valida_grupos_exterso(argumentos, grupo);
-  }
-
+  //Todo
 }
-
 
 std::string generate_password(const RunningOptions& run_options) {
   
@@ -83,25 +28,8 @@ std::string generate_password(const RunningOptions& run_options) {
   
   std::vector<int> grupovalidos{};
   validagrupoativos(run_options, grupovalidos); /*Vou ter o indice de todos os grupos que vão compor a minha senha*/
-  
-  unsigned int contadordecaracteres = 0; 
-  while(contadordecaracteres != run_options.pass_length)
-  {
-    for(const unsigned short int indicegrupo : grupovalidos) /*Passa por cada grupo valido*/
-    {
-      unsigned short int indice = indicegrupo;
-
-      ++contadordecaracteres;
-
-      if(contadordecaracteres == run_options.pass_length)
-      {
-        break;  /*Para acaba com a execução quando a senha estive formada*/
-      }
-    }
-  }
 
   permutar(password); 
-
 
   return password;
 }
