@@ -4,6 +4,19 @@
 #include <algorithm>
 #include "funcoes.hpp"
 
+
+const std::vector<std::string> caracteres_dos_grupos = {
+  "abcdefghijklmnopqrstuvwxyz",
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  "0123456789",
+  "#$%&@^`~", 
+  ".,;:", 
+  "\"'",
+  "\\/|_-",
+  "*+!?=", 
+  "{}[]()" 
+};
+
 void validagrupoativos(const RunningOptions& run_options, std::vector<int>& grupovalidos)
 {
    

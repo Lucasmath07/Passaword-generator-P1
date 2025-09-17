@@ -17,7 +17,7 @@
 void usage(std::string_view msg = "") {
 
     if(!msg.empty()){ //se a função for chamada vazia ela retorna a mensagem de help
-        std::cout << "Erro: " << msg << "\n\n";
+        std::cerr << "Erro: " << msg << "\n\n";
     }
     std::cout << "-- Welcome to passgen v 1.0, © DIMAp 2025 --\n\n"
               << "This program generates passwords of specific length\n"
@@ -172,7 +172,7 @@ void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
                 }
             }
             else{
-                usage("Erro! argumento desconhecido: " + arg); //nao funciona bem ainda
+                usage(std::string("Argumento desconhecido: ") + arg); //nao funciona bem ainda
                 exit(EXIT_FAILURE);
             }
         }
