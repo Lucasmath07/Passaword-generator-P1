@@ -6,13 +6,26 @@
 
 void validagrupoativos(const RunningOptions& run_options, std::vector<int>& grupovalidos)
 {
-  for(unsigned short int i = 0; run_options.arr.size() > i; i++ )
-  {
-    if(run_options.arr[i])
-    {
-      grupovalidos.push_back(i);
-    }
-  }
+   
+    if (run_options.use_lower) grupovalidos.push_back(0);  
+    if (run_options.use_upper) grupovalidos.push_back(1);       
+    if (run_options.use_digits) grupovalidos.push_back(2);      
+    if (run_options.use_logograms) grupovalidos.push_back(3);   
+    if (run_options.use_punctuation) grupovalidos.push_back(4);
+    if (run_options.use_quotes) grupovalidos.push_back(5);
+    if (run_options.use_slashes) grupovalidos.push_back(6);
+    if (run_options.use_math) grupovalidos.push_back(7);
+    if (run_options.use_braces) grupovalidos.push_back(8);
+
+
+    /* for(unsigned short int i = 0; run_options.arr.size() > i; i++ )
+      {
+        if(run_options.arr[i])
+        {
+          grupovalidos.push_back(i);
+        }
+      }
+        */
 }
 
 void sortear()

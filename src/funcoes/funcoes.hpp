@@ -12,9 +12,20 @@ constexpr size_t default_pass_length{ 7 };
 /// This struct stores the options passed in via CLI.
 struct RunningOptions {
 
-  size_t pass_length{ default_pass_length };  //!< Password length.
+  size_t pass_length{ default_pass_length };  
   bool show_password_strength{ false };
-  std::array<bool, 8> arr{1,0,0,0,0,0,0,0}; /*Tipos de caracteres*/
+  bool force{ false };                  
+  bool use_lower{ true };
+  bool use_upper{ false };
+  bool use_digits{ false };
+  bool use_logograms{ false };
+  bool use_punctuation{ false };
+  bool use_quotes{ false };
+  bool use_slashes{ false };
+  bool use_math{ false };
+  bool use_braces{ false };
+
+  //std::array<bool, 8> arr{1,0,0,0,0,0,0,0}; /*Tipos de caracteres*/ ver uma forma (provavelmente usando unordered_map) para associar os resultados ao array
   bool verbose{false};
   bool help{false};
 };
