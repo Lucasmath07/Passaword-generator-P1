@@ -19,8 +19,7 @@ void usage(std::string_view msg = "") {
     if(!msg.empty()){ //se a função for chamada vazia ela retorna a mensagem de help
         std::cerr << "Erro: " << msg << "\n\n";
     }
-    std::cout << "-- Welcome to passgen v 1.0, © DIMAp 2025 --\n\n"
-              << "This program generates passwords of specific length\n"
+    std::cout << "This program generates passwords of specific length\n"
               << "based on the selection of groups of characters.\n\n"
               << "Usage: passgen [<options>]\n"
               << "  --len n            Size of the password (default is 7).\n"
@@ -91,9 +90,6 @@ void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
             //TODO: argc = arg+1
 
         }
-        else if (arg == "--lower") {
-            run_options.use_lower = true;
-        }
         else if (arg == "--upper" || arg == "-u") {
             run_options.use_upper = true;
         }
@@ -121,14 +117,14 @@ void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
         else if (arg == "--verbose" || arg == "-v"){
             run_options.verbose = true;
         }
+        else if (arg == "--lower") {
+            run_options.use_lower = true;
+        }
         else{
             if(arg[0] == '-'){    
                 for(int j=1;j<arg.size();j++){
 
-                    if(arg[j] == 'l'){
-                        run_options.use_lower = true;
-                    }
-                    else if( arg[j] == 'u'){
+                    if( arg[j] == 'u'){
                         run_options.use_upper = true;
                     }
                     else if(arg[j] == 'p'){
@@ -180,19 +176,50 @@ void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
 }
   //Todo
 
-
+void seleciona_caracteres(std::vector<std::string>& vetor_organizado, std::vector<int>& grupo_validos){
+    const std::vector<std::string> caracteres_dos_grupos = {
+        "abcdefghijklmnopqrstuvwxyz",
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+        "0123456789",
+        "#$%&@^`~", 
+        ".,;:", 
+        "\"'",
+        "\\/|_-",
+        "*+!?=", 
+        "{}[]()" 
+    };
+    for(int i =0;i < grupo_validos.size();++i){
+        vetor_organizado.push_back(caracteres_dos_grupos[grupo_validos[i]]);
+    }
+}
 std::string generate_password(const RunningOptions& run_options) {
   
-  std::string password; /*Palavra que vai compor a minha letra*/
-  
-  std::vector<int> grupovalidos{};
-  validagrupoativos(run_options, grupovalidos); /*Vou ter o indice de todos os grupos que vão compor a minha senha*/
+    std::string password; /*Palavra que vai compor a minha letra*/
+    
+    
+    std::vector<int> grupovalidos{};
 
-  permutar(password); 
-  
+    validagrupoativos(run_options, grupovalidos); /*Vou ter o indice de todos os grupos que vão compor a minha senha*/
 
-  return password;
+    std::vector<std::string> vetor_caracteres{};
+
+    seleciona_caracteres(vetor_caracteres, grupovalidos);
+
+    permutar(password); 
+  
+    std::string argumento;
+    for(int i = 1; i < grupovalidos.size();++i){
+        argumento =  vetor_caracteres[i]; 
+        std::cout << argumento << " ";
+    
+        ///for(int i =0 ;i <argumento.size();++i){
+        //std::cout << argumento[i] << " ";
+        //}
+    }
+
+    return password;
 }
+
 
 std::string password_quality(std::string_view password) {
   
@@ -204,6 +231,7 @@ std::string password_quality(std::string_view password) {
 
   std::string classificacao{};
   Classificador_entropia(classificacao, valor_entropia);
+  
   return classificacao;
 }
 
