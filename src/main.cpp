@@ -9,7 +9,10 @@
 #include <vector>
 #include <set>
 #include <algorithm>
+#include <chrono>
+#include <random>
 #include "funcoes/funcoes.hpp"
+#include <numeric>
 
 
 /// Show help screen and error message
@@ -17,7 +20,7 @@
 void usage(std::string_view msg = "") {
 
     if(!msg.empty()){ //se a função for chamada vazia ela retorna a mensagem de help
-        std::cerr << "Erro: " << msg << "\n\n";
+        std::cout << "Erro: " << msg << "\n\n";
     }
     std::cout << "This program generates passwords of specific length\n"
               << "based on the selection of groups of characters.\n\n"
@@ -38,7 +41,8 @@ void usage(std::string_view msg = "") {
               << "  -a, --all-groups   Add random characters from all the above groups.\n"
               << "  -v, --verbose      Prints extra information besides the password.\n"
               << "  -h, --help         Show this help screen.\n";
-    
+
+              exit(EXIT_FAILURE);
 }
 
 
@@ -60,20 +64,28 @@ void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
         //std::cout << "Passou" << "\n";
 
             if(i+1 < argc){  
+                ++i;
+                std::string senhatamnhostring = argv[i];
+                for(int i = 0; senhatamnhostring.length() > i; i++ )
+                {
+                    if(!isdigit(senhatamnhostring[i]))
+                    {
+                        usage("Voce esqueceu de digitar o valor do tamanho da senha");
+                        exit(EXIT_FAILURE);
+                    }
+                }
 
-                int valor = std::stoi(argv[i+1]); 
+                int valor = std::stoi(senhatamnhostring); 
 
+                //valor = (valor >= 1) ? run_options.pass_length = valor : usage("Valor menor ou igual a 0"); 
                 if(valor >= 1){
                     run_options.pass_length = valor;
-                    ++i;
-                    
+                    //++i;
                 }
-                else{
-                    usage("Voce esqueceu de digitar o valor do tamanho da senha");
-                    exit(EXIT_FAILURE);
-                    
+                else
+                {
+                    usage("Valor menor ou igual a 0");
                 }
-        
             }
         }
         else if(arg == "-f" || arg == "--force"){
@@ -160,6 +172,9 @@ void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
                         run_options.verbose = true;
                         run_options.show_password_strength = true; //TODO:confirmar se é aqui mesmo
                     }
+                    else if(arg[j] == 'l'){
+                        run_options.use_lower = true;
+                    }
                     else{
                         usage("tag desconhecda: -" + arg[j]);
                         exit(EXIT_FAILURE);
@@ -168,42 +183,104 @@ void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
                 }
             }
             else{
-                usage(std::string("Argumento desconhecido: ") + arg); //nao funciona bem ainda
-                exit(EXIT_FAILURE);
+                usage(std::string("Argumento desconhecido: ") + arg); //nao funciona bem AINDA
+                //exit(EXIT_FAILURE);
             }
         }
     }
 }
   //Todo
 
-void seleciona_caracteres(std::vector<std::string>& vetor_organizado, std::vector<int>& grupo_validos){
+void seleciona_caracteres(std::vector<std::string>& vetor_organizado, std::vector< unsigned short int >& grupo_validos){
     const std::vector<std::string> caracteres_dos_grupos = {
         "abcdefghijklmnopqrstuvwxyz",
         "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
         "0123456789",
         "#$%&@^`~", 
         ".,;:", 
-        "\"'",
-        "\\/|_-",
+        "\"'", 
+        "\\/|_-", 
         "*+!?=", 
         "{}[]()" 
     };
+    /*Nessa vector usamos o numero que guardamos do grupo exemplo {2,4} tamanho igual a 2, e vamos passar pelo 2 e 4 que acessamos pelo indice do vector*/
     for(int i =0;i < grupo_validos.size();++i){
         vetor_organizado.push_back(caracteres_dos_grupos[grupo_validos[i]]);
     }
 }
-std::string generate_password(const RunningOptions& run_options) {
+char escolher_caractere(std::string& grupo, std::mt19937& gen) {
+
+    std::uniform_int_distribution<> dist(0, grupo.size() - 1); //revisar funcionamento
+    int indice = dist(gen);
+
+    char escolhido = grupo[indice]; //escolhe um caracter de um grupo
+
+    std::iter_swap(grupo.begin() + indice, grupo.end()-1); //ver uma forma de colocar o grupo como iterador
+    grupo.pop_back(); // metodo para reduzir o tamanho a partir do ultimo elemento
+    
+    return escolhido;
+}
+
+std::string controlar_caracteres(std::vector<std::string> &vetor_caracteres, RunningOptions& run_options){
+    std::string grupo{};
+    std::string senha{};
+
+    const std::vector<std::string> vetor_reset_caracteres = vetor_caracteres; 
+
+    std::mt19937 gen(std::chrono::high_resolution_clock::now().time_since_epoch().count()); //gerador de semente, revisar 
+    size_t i = 0; 
+    size_t grupos_esgotados = 0;
+
+    while (senha.size() < run_options.pass_length) {
+        if (vetor_caracteres[i].empty()) {
+            i = (i >= vetor_caracteres.size() - 1)  ?  0 : i + 1;
+
+            if (grupos_esgotados == vetor_reset_caracteres.size()) {
+                std::cout << ">>> Aviso: Todos os caracteres únicos foram usados. Reutilizando...\n"; //para teste
+                vetor_caracteres = vetor_reset_caracteres; // faz o resert
+                grupos_esgotados = 0; 
+            }
+            continue; //vai para a proxima iteraçao do while ao inves de continuar a partir daqui
+        }
+
+
+        senha.push_back(escolher_caractere(vetor_caracteres[i], gen));
+        
+        if (vetor_caracteres[i].empty()) {
+            grupos_esgotados++;
+        }
+        
+        i = (i >= vetor_caracteres.size() - 1) ? 0 : i + 1;
+        
+    }
+
+    return senha;
+}
+
+std::string generate_password(RunningOptions& run_options) {
   
     std::string password; /*Palavra que vai compor a minha letra*/
+        
+    std::vector<unsigned short int> grupovalidos{};
     
-    
-    std::vector<int> grupovalidos{};
-
     validagrupoativos(run_options, grupovalidos); /*Vou ter o indice de todos os grupos que vão compor a minha senha*/
+
+    if(grupovalidos.size() == 0){ //resolve o problema do lower. para checar se o vector de grupos validos está vazio.
+        std::cout << " Aviso: voce nao digitou os grupos de caracteres da sua senha, por padrao sera lower " << "\n";
+        run_options.use_lower = true;
+        validagrupoativos(run_options, grupovalidos);
+    }
+
+    if(grupovalidos.size() > run_options.pass_length && !run_options.force){
+        std::cout << "\n AVISO: o tamanho da sua senha não é compativel com a quantidade de tipos de carcteres selecionados. \n\n"; //usar usage
+        //em caso de conflito vamos manter o tamanho inicial que o usuario passar e mandar um aviso
+    }
 
     std::vector<std::string> vetor_caracteres{};
 
-    seleciona_caracteres(vetor_caracteres, grupovalidos);
+    seleciona_caracteres(vetor_caracteres, grupovalidos); //manda os grupos validados para um vector onde só há grupos validos
+
+    password = controlar_caracteres(vetor_caracteres, run_options);
 
     permutar(password); 
   

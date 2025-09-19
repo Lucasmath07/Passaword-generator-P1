@@ -7,7 +7,32 @@
 
 
 
-void validagrupoativos(const RunningOptions& run_options, std::vector<int>& grupovalidos)
+template<typename Iterator>
+typename std::iterator_traits<Iterator>::value_type
+range_aleatorio(Iterator first, Iterator last) {
+    // 1. Calcula a distância (número de elementos) entre os dois iteradores.
+    auto distance = std::distance(first, last);
+
+    // 2. Cria um gerador de números aleatórios de alta qualidade.
+    //    std::random_device é usado para obter uma "semente" verdadeiramente aleatória.
+    std::random_device rd;
+    std::mt19937 generator(rd()); // Mersenne Twister engine, um padrão de alta qualidade
+
+    // 3. Cria uma distribuição uniforme que gerará um número entre 0 e (distância - 1).
+    std::uniform_int_distribution<long> distribution(0, distance - 1);
+
+    // 4. Gera o índice aleatório (deslocamento a partir do início).
+    long random_offset = distribution(generator);
+
+    // 5. Avança o iterador 'first' pelo deslocamento sorteado.
+    std::advance(first, random_offset);
+
+   
+    return *first;
+
+}
+
+void validagrupoativos(const RunningOptions& run_options, std::vector<unsigned short int>& grupovalidos)
 {
     //std::fill(grupovalidos.begin(), grupovalidos.end());
   

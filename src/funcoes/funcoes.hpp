@@ -15,7 +15,7 @@ struct RunningOptions {
   size_t pass_length{ default_pass_length };  
   bool show_password_strength{ false };
   bool force{ false };                  
-  bool use_lower{ true };
+  bool use_lower{ false };
   bool use_upper{ false };
   bool use_digits{ false };
   bool use_logograms{ false };
@@ -30,7 +30,7 @@ struct RunningOptions {
   bool help{false};
 };
 
-void validagrupoativos(const RunningOptions& run_options, std::vector<int>& grupovalidos);
+void validagrupoativos(const RunningOptions& run_options, std::vector<unsigned short int>& grupovalidos);
 
 void sortear();
 
