@@ -15,7 +15,7 @@
 
 void usage(std::string_view msg = "") {
 
-    if(!msg.empty()){ //se a função for chamada vazia ela retorna a mensagem de help
+    if(!msg.empty()){ //se a função for chamada vazia ela retorna somente a mensagem de help
         std::cout << "Erro: " << msg << "\n\n";
     }
     std::cout << "This program generates passwords of specific length\n"
@@ -38,7 +38,7 @@ void usage(std::string_view msg = "") {
               << "  -v, --verbose      Prints extra information besides the password.\n"
               << "  -h, --help         Show this help screen.\n";
 
-              exit(EXIT_FAILURE);
+    exit(EXIT_FAILURE);
 }
 
 
@@ -54,7 +54,6 @@ void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
         if(arg == "--help" || arg == "-h"){
             run_options.help = true;
             usage(""); 
-            exit(EXIT_SUCCESS); //funciona como um break para o programa inteiro. pesquisar outras formas, pois pode ocorrer vazamento de memoria
         }
         else if(arg == "--len"){
 
@@ -108,8 +107,10 @@ void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
             run_options.use_lower = true;
         }
         else{
-            if(arg[0] == '-'){    
-                for(int j=1;j<arg.size();j++){
+            if(arg[0] == '-'){
+                std::string ArgumentosInvalidos{};
+                bool Ehvalido{true};    
+                for(int j=1 ;j < arg.size() ; j++){
 
                     if( arg[j] == 'u'){
                         run_options.use_upper = true;
@@ -132,6 +133,9 @@ void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
                     else if( arg[j] == 's'){
                         run_options.use_slashes = true;
                     }
+                    else if (arg[j] == 'b') {
+                        run_options.use_braces = true;
+                    }
                     else if(arg[j] == 'a'){
                         run_options.use_lower = true;
                         run_options.use_upper = true;
@@ -151,14 +155,18 @@ void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
                         run_options.use_lower = true;
                     }
                     else{
-                        usage("tag desconhecda: -" + arg);
-                        exit(EXIT_FAILURE);
+                        ArgumentosInvalidos+=arg[j];
+                        Ehvalido = false;
                     }
                 }
+                if(!Ehvalido)
+                {
+                    usage("tag desconhecda: " + arg + ". Sendo mais especifico são os caracteres " + ArgumentosInvalidos);
+                }
             }
+            /*Vai entrar nessa condição quando o argumento verificar não tive o - como primeiro caractere*/
             else{
-                usage(std::string("Argumento desconhecido: ") + arg); //nao funciona bem AINDA
-                //exit(EXIT_FAILURE);
+                usage(std::string("Argumento desconhecido: ") + arg);
             }
         }
     }
@@ -166,14 +174,15 @@ void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
 
 std::string generate_password(RunningOptions& run_options) {
   
-    std::string password; /*Palavra que vai compor a minha letra*/
+    std::string password;
         
     std::vector<unsigned short int> grupovalidos{};
     
     validagrupoativos(run_options, grupovalidos); /*Vou ter o indice de todos os grupos que vão compor a minha senha*/
 
-    if(grupovalidos.size() == 0){ //resolve o problema do lower. para checar se o vector de grupos validos está vazio.
-        std::cout << " Aviso: voce nao digitou os grupos de caracteres da sua senha, por padrao sera lower " << "\n";
+    //Para caso o usuario não tenha escolhido nenhum grupo, o padrão é o grupo lower
+    if(grupovalidos.size() == 0){ 
+        //std::cout << " Aviso: voce nao digitou os grupos de caracteres da sua senha, por padrao sera lower " << "\n";
         run_options.use_lower = true;
         validagrupoativos(run_options, grupovalidos);
     }
