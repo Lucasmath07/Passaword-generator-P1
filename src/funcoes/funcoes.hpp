@@ -2,10 +2,9 @@
 #define FUNCOES_HPP
 
 #include <cstddef>
-#include <iostream>
 #include <string>
-#include <array>
 #include <vector>
+#include <random>
 
 //== Some default values.
 constexpr size_t default_pass_length{ 7 };
@@ -40,5 +39,11 @@ void permutar(std::string &password);
 void Classificador_entropia(std::string &classificador, const unsigned short int entropia);
 
 bool ValidarArgumentoDeTamanho(const std::string &Argumento);
+
+void seleciona_caracteres(std::vector<std::string>& vetor_organizado, std::vector< unsigned short int >& grupo_validos);
+
+char escolher_caractere(std::string& grupo, std::mt19937& gen);
+
+std::string controlar_caracteres(std::vector<std::string> &vetor_caracteres, RunningOptions& run_options);
 
 #endif 
