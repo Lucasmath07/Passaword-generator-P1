@@ -153,7 +153,6 @@ void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
                     else{
                         usage("tag desconhecda: -" + arg);
                         exit(EXIT_FAILURE);
-                
                     }
                 }
             }
@@ -164,7 +163,6 @@ void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
         }
     }
 }
-
 
 std::string generate_password(RunningOptions& run_options) {
   

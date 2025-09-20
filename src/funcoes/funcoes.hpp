@@ -32,8 +32,6 @@ struct RunningOptions {
 
 void validagrupoativos(const RunningOptions& run_options, std::vector<unsigned short int>& grupovalidos);
 
-void sortear();
-
 void permutar(std::string &password);
 
 void Classificador_entropia(std::string &classificador, const unsigned short int entropia);
