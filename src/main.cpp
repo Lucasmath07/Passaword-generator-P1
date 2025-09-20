@@ -209,7 +209,7 @@ std::string password_quality(std::string_view password) {
 
   double quantidade = caracteres_distintos.size(); 
 
-  unsigned short int valor_entropia = password.size() * (std::log2(quantidade));
+  unsigned int valor_entropia = password.size() * (std::log2(quantidade));
 
   std::string classificacao{};
   Classificador_entropia(classificacao, valor_entropia);

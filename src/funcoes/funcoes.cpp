@@ -52,10 +52,9 @@ void permutar(std::string &password)
   std::mt19937 g(rd()); ///gerador de numero aleatorio
 
   std::shuffle(password.begin(),password.end() , g);
-
 }
 
-void Classificador_entropia(std::string &classificador, const unsigned short int entropia)
+void Classificador_entropia(std::string &classificador, const unsigned int entropia)
 {
   if(entropia <= 25)
   { 

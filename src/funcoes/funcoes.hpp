@@ -15,7 +15,7 @@ struct RunningOptions {
   size_t pass_length{ default_pass_length };  
   bool show_password_strength{ false };
   bool force{ false };                  
-  bool use_lower{ false };
+  bool use_lower{ false };  /*Grupo padrão, mas a ativação só ocorre quando o usuario não escolhe nenhum*/
   bool use_upper{ false };
   bool use_digits{ false };
   bool use_logograms{ false };
@@ -25,17 +25,39 @@ struct RunningOptions {
   bool use_math{ false };
   bool use_braces{ false };
 
-  //std::array<bool, 8> arr{1,0,0,0,0,0,0,0}; /*Tipos de caracteres*/ ver uma forma (provavelmente usando unordered_map) para associar os resultados ao array
   bool verbose{false};
   bool help{false};
 };
 
+
+/**
+ * @brief Função responsavel por informar quais grupos vão ser ultilizado para a geração de senha
+ * @param RunningOptions const run_options vai servir para verificar os grupos que estão ativos 
+ * @param gruposvalidos vector de numeros que vai demarcar os grupos escolhidos cada grupo possui a sua numeração
+ */
 void validagrupoativos(const RunningOptions& run_options, std::vector<unsigned short int>& grupovalidos);
 
+/**
+ * @brief Embaralha aleatoriamente os caracteres da senha
+ * @param password A string que vai ser modificada
+ * @details Alterar a string de parametro, por conta disso o retorno é void
+ */
 void permutar(std::string &password);
 
-void Classificador_entropia(std::string &classificador, const unsigned short int entropia);
+/**
+ * @brief Com base na entropia vai classificar a entropia em niveis como Very weak, Very, Strong, etc...
+ * 
+ * @param classificador string que vai ser modificar e mandada para a função de calculo de entropia 
+ * @param entropia numero que vai servi como base na classificação da entropia
+ */
+void Classificador_entropia(std::string &classificador, const unsigned int entropia);
 
+/**
+ * @brief vai retorna se a string é comporta somente com numeros ou não
+ * @param Argumento String que vai server para verificar se o argumento de fato é numerico
+ * @return true : Se o argumento passado só tive numero
+ * @return false : Se o argumento passado tive algum caractere que não seja numero
+ */
 bool ValidarArgumentoDeTamanho(const std::string &Argumento);
 
 void seleciona_caracteres(std::vector<std::string>& vetor_organizado, std::vector< unsigned short int >& grupo_validos);
