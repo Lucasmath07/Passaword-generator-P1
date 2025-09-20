@@ -155,13 +155,17 @@ void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
                         run_options.use_lower = true;
                     }
                     else{
-                        ArgumentosInvalidos+=arg[j];
+                        if(!Ehvalido)
+                        {
+                            ArgumentosInvalidos+=" e ";
+                        }
+                        ArgumentosInvalidos = ArgumentosInvalidos + "'" + arg[j] + "'";
                         Ehvalido = false;
                     }
                 }
                 if(!Ehvalido)
                 {
-                    usage("tag desconhecda: " + arg + ". Sendo mais especifico são os caracteres " + ArgumentosInvalidos);
+                    usage("tag desconhecda: " + arg + ". Sendo mais especifico são os caracteres " + ArgumentosInvalidos + '.');
                 }
             }
             /*Vai entrar nessa condição quando o argumento verificar não tive o - como primeiro caractere*/
