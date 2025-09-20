@@ -1,6 +1,7 @@
 #ifndef FUNCOES_HPP
 #define FUNCOES_HPP
 
+#include <cstddef>
 #include <iostream>
 #include <string>
 #include <array>
@@ -37,5 +38,7 @@ void sortear();
 void permutar(std::string &password);
 
 void Classificador_entropia(std::string &classificador, const unsigned short int entropia);
+
+bool ValidarArgumentoDeTamanho(const std::string &Argumento);
 
 #endif 

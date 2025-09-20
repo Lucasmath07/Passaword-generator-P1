@@ -61,31 +61,21 @@ void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
             exit(EXIT_SUCCESS); //funciona como um break para o programa inteiro. pesquisar outras formas, pois pode ocorrer vazamento de memoria
         }
         else if(arg == "--len"){
-        //std::cout << "Passou" << "\n";
 
             if(i+1 < argc){  
                 ++i;
-                std::string senhatamnhostring = argv[i];
-                for(int i = 0; senhatamnhostring.length() > i; i++ )
+
+                if(!ValidarArgumentoDeTamanho(argv[i]))
                 {
-                    if(!isdigit(senhatamnhostring[i]))
-                    {
-                        usage("Voce esqueceu de digitar o valor do tamanho da senha");
-                        exit(EXIT_FAILURE);
-                    }
+                    std::string Invalidos{argv[i]};
+                    std::string MensagemErro = "O argumento de tamanho da senha esta invalido, por favor verifique os caracteres digitados " + Invalidos;
+                    usage(MensagemErro);
                 }
 
-                int valor = std::stoi(senhatamnhostring); 
-
-                //valor = (valor >= 1) ? run_options.pass_length = valor : usage("Valor menor ou igual a 0"); 
-                if(valor >= 1){
-                    run_options.pass_length = valor;
-                    //++i;
-                }
-                else
-                {
-                    usage("Valor menor ou igual a 0");
-                }
+                run_options.pass_length = std::stoi(argv[i]);
+            }
+            else {
+                usage("Faltou informar o comprimento da senha");
             }
         }
         else if(arg == "-f" || arg == "--force"){

@@ -1,11 +1,11 @@
+#include <cctype>
 #include <cmath>
+#include <cstddef>
+#include <iostream>
 #include <string>
 #include <random>
 #include <algorithm>
 #include "funcoes.hpp"
-
-
-
 
 template<typename Iterator>
 typename std::iterator_traits<Iterator>::value_type
@@ -33,9 +33,7 @@ range_aleatorio(Iterator first, Iterator last) {
 }
 
 void validagrupoativos(const RunningOptions& run_options, std::vector<unsigned short int>& grupovalidos)
-{
-    //std::fill(grupovalidos.begin(), grupovalidos.end());
-  
+{ 
     if (run_options.use_lower) grupovalidos.push_back(0);
     if (run_options.use_upper) grupovalidos.push_back(1);       
     if (run_options.use_digits) grupovalidos.push_back(2);      
@@ -45,20 +43,6 @@ void validagrupoativos(const RunningOptions& run_options, std::vector<unsigned s
     if (run_options.use_slashes) grupovalidos.push_back(6);
     if (run_options.use_math) grupovalidos.push_back(7);
     if (run_options.use_braces) grupovalidos.push_back(8);
-  
-    /* for(unsigned short int i = 0; run_options.arr.size() > i; i++ )
-      {
-        if(run_options.arr[i])
-        {
-          grupovalidos.push_back(i);
-        }
-      }
-        */
-}
-
-void sortear()
-{
-//TODO:
 }
 
 void permutar(std::string &password)
@@ -93,4 +77,18 @@ void Classificador_entropia(std::string &classificador, const unsigned short int
   {
     classificador = "Very strong";
   }
+}
+
+bool ValidarArgumentoDeTamanho(const std::string &Argumento)
+{
+
+  for(size_t i = 0; Argumento.length() > i; i++)
+  {
+    if(!std::isdigit(Argumento[i]))
+    {
+      return false;
+    }
+  }
+
+  return true;
 }
