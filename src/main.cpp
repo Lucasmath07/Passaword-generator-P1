@@ -11,8 +11,11 @@
 /*Arquivos de funções*/
 #include "funcoes/funcoes.hpp"
 
-/// Show help screen and error message
-
+/**
+ * @brief Usando para mostra mensagens de erro ao usuario
+ * 
+ * @param msg mensagem que vai ser passada
+ */
 void usage(std::string_view msg = "") {
 
     if(!msg.empty()){ //se a função for chamada vazia ela retorna somente a mensagem de help
@@ -41,8 +44,13 @@ void usage(std::string_view msg = "") {
     exit(EXIT_FAILURE);
 }
 
-
-/// Validates and parses the command line arguments
+/**
+ * @brief Validar argumentos de entrada do usuario
+ * 
+ * @param argc vector de char,
+ * @param argv Quantidade de argumentos passado na execução do programa
+ * @param run_options struct que possui os argumentos que podem ser ultilizados pelo user 
+ */
 void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
   
     for(int i = 1; i < argc; i++){
@@ -176,6 +184,13 @@ void validate_arguments(int argc, char* argv[], RunningOptions& run_options) {
     }
 }
 
+/**
+ * @brief função que vai gerar a senha
+ * 
+ * @param run_options que possui quais os grupos vão participar na formação da senha, 
+                        e o tamanho que vai ser utilizado para a formação da senha
+ * @return Passaword a senha formada
+ */
 std::string generate_password(RunningOptions& run_options) {
   
     std::string password;
@@ -207,6 +222,13 @@ std::string generate_password(RunningOptions& run_options) {
     return password;
 }
 
+
+/**
+ * @brief função que vai calcular a qualidade da senha, entropia
+ * 
+ * @param password string que vai ser quantificada/avaliada
+ * @return string com a classificação da senha
+ */
 std::string password_quality(std::string_view password) {
   
   std::set<char> caracteres_distintos(password.begin(), password.end()); /*Função que retorna somente os caractes distinto do intervalo*/
