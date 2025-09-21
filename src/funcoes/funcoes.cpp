@@ -115,7 +115,7 @@ void seleciona_caracteres(std::vector<std::string>& vetor_organizado, std::vecto
 
 char escolher_caractere(std::string& grupo, std::mt19937& gen) {
 
-  std::uniform_int_distribution<> dist(0, grupo.size() - 1); //revisar funcionamento
+  std::uniform_int_distribution<> dist(0, grupo.size() - 1); 
   int indice = dist(gen);
 
   char escolhido = grupo[indice]; //escolhe um caracter de um grupo
@@ -133,7 +133,7 @@ std::string controlar_caracteres(std::vector<std::string> &vetor_caracteres, Run
 
   const std::vector<std::string> vetor_reset_caracteres = vetor_caracteres; 
 
-  std::mt19937 gen(std::chrono::high_resolution_clock::now().time_since_epoch().count()); //gerador de semente, revisar 
+  std::mt19937 gen(std::chrono::high_resolution_clock::now().time_since_epoch().count()); //gerador de semente
   size_t i = 0; 
   size_t grupos_esgotados = 0;
 
